@@ -49,7 +49,7 @@ curl -X POST localhost:3000/produtos -H "Content-Type: application/json" \
 npm test               # roda os testes
 npm run test:coverage  # gera relatório em coverage/ (abra coverage/index.html)
 ```
-O Jest falha se a cobertura global de linhas ficar abaixo de 90% (`coverageThreshold`). Resultado atual: **100% de linhas, 69 testes**, cobrindo sucesso, falha e validação de dados.
+O Jest falha se a cobertura global de linhas ficar abaixo de 90% (`coverageThreshold`). Resultado atual: **100% de linhas e de branches, 74 testes**, cobrindo sucesso, falha e validação de dados.
 
 ## Testes de carga (k6)
 Com a API rodando em outro terminal:
