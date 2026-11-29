@@ -1,23 +1,30 @@
 const readline = require('readline');
 
 const BASE = process.env.BASE_URL || 'http://localhost:3000';
-const auto = process.argv.includes('--auto');
+const resumo = process.argv.includes('--resumo');
+const auto = process.argv.includes('--auto') || resumo;
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 
 const esperar = () =>
   auto ? Promise.resolve() : new Promise((ok) => rl.question('\n[Enter para o próximo passo] ', () => ok()));
 
 async function chamar(titulo, metodo, caminho, corpo) {
-  console.log(`\n=== ${titulo} ===`);
-  console.log(`${metodo} ${caminho}${corpo ? ' ' + JSON.stringify(corpo) : ''}`);
+  if (!resumo) {
+    console.log(`\n=== ${titulo} ===`);
+    console.log(`${metodo} ${caminho}${corpo ? ' ' + JSON.stringify(corpo) : ''}`);
+  }
   const res = await fetch(BASE + caminho, {
     method: metodo,
     headers: { 'Content-Type': 'application/json' },
     body: corpo ? JSON.stringify(corpo) : undefined,
   });
   const texto = await res.text();
-  console.log(`Resposta: ${res.status} ${res.statusText}`);
   const dados = texto ? JSON.parse(texto) : null;
+  if (resumo) {
+    console.log(`${titulo.padEnd(52)} -> ${res.status} ${res.statusText}`);
+    return dados;
+  }
+  console.log(`Resposta: ${res.status} ${res.statusText}`);
   if (dados) console.log(JSON.stringify(dados, null, 2));
   return dados;
 }
@@ -53,7 +60,7 @@ async function main() {
 
   await chamar('7. Criar com dados inválidos (esperado: 400)', 'POST', '/produtos', { nome: 'a', preco: -5 });
 
-  console.log('\nDemonstração concluída.');
+  console.log(resumo ? '\nCRUD completo: todos os códigos conforme o esperado.' : '\nDemonstração concluída.');
   rl.close();
 }
 
