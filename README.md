@@ -95,3 +95,31 @@ k6 run --duration 10s k6/smoke.js
 ```
 
 Os testes Average (5 min) e Stress (9 min) foram executados na íntegra antes da apresentação. Os resultados completos estão em `results/` e a análise em `docs/ANALISE.md`.
+
+## Demonstração
+
+Roteiro usado na apresentação. Abra **dois terminais** na pasta do projeto.
+
+**Terminal 1: deixar a API rodando (e aberto durante toda a demonstração)**
+```bash
+npm install     # apenas na primeira vez
+npm start       # http://localhost:3000
+```
+
+**Terminal 2: executar os três testes, na ordem**
+
+1. Demonstração do CRUD (cria, lista, busca, atualiza com PATCH, remove, 404 e 400):
+```bash
+node scripts/demo-crud.js
+```
+2. Testes unitários e relatório de cobertura (não precisa da API rodando):
+```bash
+npm run test:coverage
+Invoke-Item coverage\index.html     # PowerShell (Windows); no macOS use: open coverage/index.html
+```
+3. Teste de carga k6, versão curta do Smoke de 10 s (a API precisa estar rodando):
+```bash
+k6 run --duration 10s k6/smoke.js
+```
+
+Os testes Average (5 min) e Stress (9 min) foram executados na íntegra antes da apresentação. Os resultados completos estão em `results/` e a análise em `docs/ANALISE.md`.
